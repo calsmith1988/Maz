@@ -1,0 +1,364 @@
+llm:
+  provider: anthropic
+  model: MiniMax-M2.5
+  api_key_env: MINIMAX_API_KEY
+  anthropic_base_url: https://api.minimax.io/anthropic
+  max_tokens: 4096
+  fallback:
+    provider: anthropic
+    model: claude-haiku-4-5
+    api_key_env: ANTHROPIC_API_KEY
+slack:
+  bot_token_env: SLACK_BOT_TOKEN
+  app_token_env: SLACK_APP_TOKEN
+  channel: '#agent-maz'
+  approvers:
+  - U03GQJQKBR8
+amazon_ads:
+  client_id_env: AMAZON_ADS_CLIENT_ID
+  client_secret_env: AMAZON_ADS_CLIENT_SECRET
+  refresh_token_env: AMAZON_ADS_REFRESH_TOKEN
+  marketplace_endpoints:
+    US: https://advertising-api.amazon.com
+    UK: https://advertising-api-eu.amazon.com
+    DE: https://advertising-api-eu.amazon.com
+    FR: https://advertising-api-eu.amazon.com
+    ES: https://advertising-api-eu.amazon.com
+    IT: https://advertising-api-eu.amazon.com
+file_storage:
+  root_path: ./data/clients
+  data_categories:
+  - reports
+  - analysis
+  - bid_history
+  - budget_history
+  - placement_history
+  - state_changes
+  - campaign_changes
+  - keyword_research
+  - asin_research
+  - strategy_history
+  - audit
+clients:
+- name: Calgee
+  marketplaces:
+  - US
+  profile_ids:
+    CA: '1556884223260475'
+    MX: '756826118051476'
+    US: '76676931516138'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: SeoulTree
+  marketplaces:
+  - US
+  profile_ids:
+    CA: '4497095522824540'
+    MX: '1661678154299658'
+    US: '3844410023083430'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: Nimbi US
+  marketplaces:
+  - US
+  profile_ids:
+    CA: '1602759519426090'
+    MX: '2575703397162687'
+    US: '2702832126101843'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: Daye  - Health
+  marketplaces:
+  - UK
+  - US
+  profile_ids:
+    CA: '709576738955674'
+    MX: '4091384601986873'
+    US: '2070839038757459'
+    IE: '2022133240138432'
+    BE: '696617429069001'
+    SA: '3457048235872640'
+    UK: '4359833516863833'
+    AE: '2597885087857697'
+    IT: '1333076874459911'
+    SE: '4340379484845190'
+    PL: '4275072344161344'
+    FR: '3397244478419227'
+    NL: '93483119058010'
+    ES: '2098681044231084'
+    DE: '13725986711713'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: BIG FISH BRANDS LTD
+  marketplaces:
+  - UK
+  - US
+  profile_ids:
+    CA: '693277008279513'
+    MX: '2880624908228748'
+    US: '699323990235320'
+    UK: '3896867619453710'
+    IT: '1982857683706761'
+    SE: '348716908051236'
+    PL: '3380059986652777'
+    FR: '2116582559373060'
+    NL: '1382085738519489'
+    ES: '2610813725907235'
+    DE: '3260310469137791'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: Brand Hatchers United States
+  marketplaces:
+  - US
+  profile_ids:
+    CA: '2556282973972786'
+    MX: '4060557758975256'
+    US: '1553246989771420'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: SPORTTAPE
+  marketplaces:
+  - IE
+  profile_ids:
+    IE: '2257120986416059'
+    UK: '476210752925904'
+    SE: '2495863399913816'
+    PL: '2225484266909903'
+    TR: '1431308375321566'
+    NL: '3164034322362489'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: PocDoc
+  marketplaces:
+  - UK
+  profile_ids:
+    IE: '1845903302429499'
+    BE: '3463498307606819'
+    UK: '3134925617768781'
+    IT: '3735488809717537'
+    SE: '3549623792676433'
+    PL: '139382829340675'
+    FR: '1539721337811817'
+    NL: '502824081765005'
+    ES: '2643211794699832'
+    DE: '3393591992430476'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: Brand Hatchers BV
+  marketplaces:
+  - DE
+  - ES
+  - FR
+  - IT
+  profile_ids:
+    BE: '3603393761813420'
+    UK: '3283707043096403'
+    IT: '3323981612768435'
+    SE: '3433328749199525'
+    PL: '2557439471706726'
+    TR: '246228364295989'
+    FR: '1479819846194718'
+    NL: '3187839837125953'
+    ES: '1176177104404727'
+    DE: '2557367267058489'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: Nimbi Supply
+  marketplaces:
+  - UK
+  profile_ids:
+    BE: '3513141127867169'
+    SA: '2532124647444298'
+    UK: '3150530927915193'
+    AE: '1151714827325475'
+    IT: '4122268689163058'
+    SE: '3035836371807938'
+    PL: '4293228422304703'
+    FR: '2494664391476042'
+    NL: '2580779776590750'
+    ES: '501258726856228'
+    DE: '2419548206551994'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: Brain Blasterz Official
+  marketplaces:
+  - UK
+  profile_ids:
+    UK: '221694446508349'
+    IT: '2341901197327658'
+    PL: '2151413790262962'
+    FR: '980601964112440'
+    NL: '2064333915872868'
+    ES: '3633633763709048'
+    DE: '705464006469273'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: SHOnline
+  marketplaces:
+  - UK
+  profile_ids:
+    UK: '1377911998203687'
+    IT: '2165514836693926'
+    SE: '3714327008127737'
+    PL: '3094801396411238'
+    FR: '3087464185329060'
+    NL: '2721807753148660'
+    ES: '3423631308574432'
+    DE: '3612744444564804'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: SPORTTAPE - UK
+  marketplaces:
+  - DE
+  - ES
+  - FR
+  - IT
+  profile_ids:
+    IT: '3726133202046341'
+    FR: '1589308048157147'
+    ES: '582115331498185'
+    DE: '3253891420058140'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: Brand Hatchers UK
+  marketplaces:
+  - UK
+  profile_ids:
+    SE: '801676001568059'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+- name: TheFlexnest
+  marketplaces:
+  - IN
+  profile_ids:
+    IN: '1637467020041855'
+  acos_target: 25.0
+  tacos_target: 12.0
+  tacos_source: sellerboard
+  daily_budget_alert_threshold: 80.0
+agents:
+  report_puller:
+    enabled: true
+    rate_limit_per_hour: 20
+    model: claude-haiku-4-20250506
+    provider: anthropic
+  budget_monitor:
+    enabled: true
+    rate_limit_per_hour: 30
+    model: ''
+    provider: ''
+  campaign_analyst:
+    enabled: true
+    rate_limit_per_hour: 20
+    model: ''
+    provider: ''
+  bid_optimizer:
+    enabled: true
+    rate_limit_per_hour: 15
+    model: ''
+    provider: ''
+  keyword_researcher:
+    enabled: true
+    rate_limit_per_hour: 15
+    model: ''
+    provider: ''
+  asin_researcher:
+    enabled: true
+    rate_limit_per_hour: 15
+    model: ''
+    provider: ''
+  report_generator:
+    enabled: true
+    rate_limit_per_hour: 20
+    model: ''
+    provider: ''
+  strategy_manager:
+    enabled: true
+    rate_limit_per_hour: 10
+    model: claude-sonnet-4-6
+    provider: anthropic
+  account_auditor:
+    enabled: true
+    rate_limit_per_hour: 10
+    model: claude-sonnet-4-6
+    provider: anthropic
+  account_operator:
+    enabled: true
+    rate_limit_per_hour: 15
+    model: ''
+    provider: ''
+rate_limits:
+  report_downloads_per_hour: 10
+  api_calls_per_minute: 30
+  report_request_delay_seconds: 0.8
+  report_request_max_retries: 3
+  report_request_backoff_seconds: 2.0
+security:
+  require_approval:
+  - bid_change
+  - budget_change
+  - campaign_status_change
+  - campaign_launch
+  auto_execute:
+  - report_download
+  - report_generation
+  - keyword_research
+  - asin_research
+  - account_audit
+api_auth:
+  enabled: false
+  api_key_env: MAZ_API_KEY
+  allow_localhost_without_key: true
+report_defaults:
+  date_offset_days: 2
+  lookback_days: 30
+  time_unit: DAILY
+  include_zero_impressions: false
+  campaign_status_filter: enabled
+  report_types:
+  - sp_targeting
+  - sp_advertised_product
+  - sp_search_term
+  - sp_campaign
+  - sb_targeting
+  - sb_search_term
+  - sb_campaign
+  - sd_targeting
+  - sd_campaign
+  - sd_advertised_product
+heartbeat:
+  enabled: false
+  interval_minutes: 30
+  failure_lookback_hours: 2
+  stale_report_hours: 24
+  approval_warning_hours: 4
+  model: claude-haiku-4-20250506
+  provider: anthropic

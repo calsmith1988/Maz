@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maz Operations Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f1117;--card:#1a1d27;--border:#2a2d3a;--text:#e4e4e7;--muted:#71717a;--accent:#6366f1;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--blue:#3b82f6}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.container{max-width:1280px;margin:0 auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+header h1{font-size:1.5rem;font-weight:600;letter-spacing:-0.02em}
+header .status{display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--muted)}
+header .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+header .dot.err{background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card h2{font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:12px}
+.stat{font-size:2rem;font-weight:700;letter-spacing:-0.02em}
+.stat-row{display:flex;gap:24px;margin-bottom:8px}
+.stat-item{display:flex;flex-direction:column}
+.stat-item .label{font-size:0.75rem;color:var(--muted)}
+.stat-item .value{font-size:1.25rem;font-weight:600}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:600;text-transform:uppercase}
+.badge-green{background:rgba(34,197,94,0.15);color:var(--green)}
+.badge-amber{background:rgba(245,158,11,0.15);color:var(--amber)}
+.badge-red{background:rgba(239,68,68,0.15);color:var(--red)}
+.badge-blue{background:rgba(59,130,246,0.15);color:var(--blue)}
+.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:0.85rem}
+th{text-align:left;padding:8px 12px;color:var(--muted);font-weight:500;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid var(--border)}
+td{padding:8px 12px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+.mono{font-family:'SF Mono',Consolas,monospace;font-size:0.8rem}
+.list-item{padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.list-item:last-child{border-bottom:none}
+.list-item .meta{color:var(--muted);font-size:0.8rem}
+.empty{color:var(--muted);font-style:italic;padding:16px 0}
+.btn{padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:0.8rem;transition:all 0.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:3px 8px;font-size:0.7rem}
+.actions{display:flex;gap:8px;margin-top:12px}
+.refresh-bar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.refresh-bar span{font-size:0.8rem;color:var(--muted)}
+#error-banner{display:none;background:rgba(239,68,68,0.1);border:1px solid var(--red);border-radius:8px;padding:12px 16px;margin-bottom:16px;color:var(--red);font-size:0.85rem}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>Maz Operations</h1>
+  <div class="status"><div class="dot" id="health-dot"></div><span id="health-text">Connecting...</span></div>
+</header>
+
+<div id="error-banner"></div>
+
+<div class="refresh-bar">
+  <button class="btn" onclick="refreshAll()">Refresh All</button>
+  <span id="last-refresh">—</span>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>System Health</h2>
+    <div class="stat-row">
+      <div class="stat-item"><span class="label">Status</span><span class="value" id="sys-health">—</span></div>
+      <div class="stat-item"><span class="label">Clients</span><span class="value" id="sys-clients">—</span></div>
+      <div class="stat-item"><span class="label">Agents</span><span class="value" id="sys-agents">—</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Canonical Data</h2>
+    <div class="stat-row">
+      <div class="stat-item"><span class="label">Campaigns</span><span class="value" id="data-campaigns">0</span></div>
+      <div class="stat-item"><span class="label">Keywords</span><span class="value" id="data-keywords">0</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pending Approvals</h2>
+    <div class="stat" id="approval-count">0</div>
+    <div id="approval-list"></div>
+  </div>
+
+  <div class="card">
+    <h2>Scheduler</h2>
+    <div class="stat-row">
+      <div class="stat-item"><span class="label">Jobs</span><span class="value" id="sched-jobs">0</span></div>
+      <div class="stat-item"><span class="label">Enabled</span><span class="value" id="sched-enabled">0</span></div>
+    </div>
+    <div id="job-list"></div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card wide">
+    <h2>Clients</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Marketplaces</th><th>ACoS Target</th><th>TACoS Target</th><th>Budget Alert</th></tr></thead>
+      <tbody id="client-table"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card wide">
+    <h2>Agent Status</h2>
+    <table>
+      <thead><tr><th>Agent</th><th>Service</th><th>Status</th><th>Capabilities</th><th>Accepts</th></tr></thead>
+      <tbody id="agent-table"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card wide">
+    <h2>Recent Traces</h2>
+    <div id="trace-list"><div class="empty">Loading...</div></div>
+  </div>
+</div>
+</div>
+
+<script>
+const API=window.location.origin;
+
+async function api(path){
+  const r=await fetch(API+path);
+  if(!r.ok)throw new Error(`${r.status} ${r.statusText}`);
+  return r.json();
+}
+
+function $(id){return document.getElementById(id)}
+function show(id,html){$(id).innerHTML=html}
+function txt(id,v){$(id).textContent=v}
+
+function badge(text,color){return `<span class="badge badge-${color}">${text}</span>`}
+
+async function loadOverview(){
+  try{
+    const d=await api('/v1/dashboard/overview');
+    txt('sys-health',d.health==='ok'?'Healthy':'Degraded');
+    txt('sys-clients',d.clients.count);
+    txt('sys-agents',d.agents.native+'/'+d.agents.total);
+    txt('data-campaigns',d.canonical_data.campaigns);
+    txt('data-keywords',d.canonical_data.keywords);
+    txt('approval-count',d.approvals.pending_count);
+    txt('sched-jobs',d.scheduler.job_count);
+    txt('sched-enabled',d.scheduler.enabled_count);
+    $('health-dot').className='dot';
+    txt('health-text','Connected');
+    $('error-banner').style.display='none';
+
+    if(d.approvals.pending.length){
+      show('approval-list',d.approvals.pending.map(a=>
+        `<div class="list-item"><div><span class="mono">${a.approval_id}</span> ${a.action_type}<br><span class="meta">${a.description}</span></div>${badge('pending','amber')}</div>`
+      ).join(''));
+    }else{show('approval-list','<div class="empty">No pending approvals</div>')}
+
+    if(d.scheduler.jobs.length){
+      show('job-list',d.scheduler.jobs.map(j=>
+        `<div class="list-item"><div><strong>${j.name}</strong><br><span class="meta">Every ${j.schedule_minutes}m</span></div>${j.enabled?badge('enabled','green'):badge('disabled','red')}</div>`
+      ).join(''));
+    }else{show('job-list','<div class="empty">No scheduled jobs</div>')}
+  }catch(e){
+    $('health-dot').className='dot err';
+    txt('health-text','Error');
+    $('error-banner').style.display='block';
+    $('error-banner').textContent='Failed to load overview: '+e.message;
+  }
+}
+
+async function loadClients(){
+  try{
+    const d=await api('/v1/config/clients');
+    if(!d.clients.length){show('client-table','<tr><td colspan="5" class="empty">No clients configured</td></tr>');return;}
+    show('client-table',d.clients.map(c=>
+      `<tr><td><strong>${c.name}</strong></td><td>${c.marketplaces.join(', ')}</td><td>${c.acos_target}%</td><td>${c.tacos_target}%</td><td>$${c.daily_budget_alert_threshold}</td></tr>`
+    ).join(''));
+  }catch(e){show('client-table','<tr><td colspan="5" class="empty">Error loading clients</td></tr>')}
+}
+
+async function loadAgents(){
+  try{
+    const d=await api('/v1/agents/status');
+    show('agent-table',d.agents.map(a=>
+      `<tr><td class="mono">${a.agent_id}</td><td>${a.service}</td><td>${a.native?badge('native','green'):badge('wrapper','amber')}</td><td>${a.capabilities.join(', ')}</td><td class="mono">${a.accepts}</td></tr>`
+    ).join(''));
+  }catch(e){show('agent-table','<tr><td colspan="5" class="empty">Error loading agents</td></tr>')}
+}
+
+async function loadTraces(){
+  try{
+    const d=await api('/v1/orchestration/traces?limit=15');
+    if(!d.traces.length){show('trace-list','<div class="empty">No trace events recorded</div>');return;}
+    show('trace-list',d.traces.slice().reverse().map(t=>
+      `<div class="list-item"><div><span class="mono">${t.event_type||t.type||'event'}</span><br><span class="meta">${t.correlation_id||''} &middot; ${t.timestamp||''}</span></div></div>`
+    ).join(''));
+  }catch(e){show('trace-list','<div class="empty">Error loading traces</div>')}
+}
+
+async function refreshAll(){
+  txt('last-refresh','Refreshing...');
+  await Promise.all([loadOverview(),loadClients(),loadAgents(),loadTraces()]);
+  txt('last-refresh','Last refresh: '+new Date().toLocaleTimeString());
+}
+
+refreshAll();
+setInterval(refreshAll,30000);
+</script>
+</body>
+</html>
